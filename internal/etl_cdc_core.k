@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_cdc_core;
 
 import std;
 
