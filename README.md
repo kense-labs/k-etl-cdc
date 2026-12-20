@@ -1,6 +1,6 @@
 # k-etl-cdc
 
-K0745 · 变更捕获 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0745 · 变更捕获 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CDC 变更捕获增量读取器，从游标 LSN 之后按上限拉取 Insert/Update/Delete 变更并推进最新确认 LSN。
 
@@ -11,7 +11,7 @@ CDC 变更捕获增量读取器，从游标 LSN 之后按上限拉取 Insert/Upd
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_cdc;`：
 
 ```sh
-k add kense-labs/k-etl-cdc --version "^0.1.0"
+k add kense-labs/k-etl-cdc --version "^0.1.1"
 k lock
 k audit
 ```
