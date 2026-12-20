@@ -1,6 +1,6 @@
 package {
     name = "etl_cdc"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0745 K 变更捕获 (数据与存储 / 数据管道)"

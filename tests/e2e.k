@@ -15,5 +15,10 @@ fn main() {
     let bad = etl_cdc::read_changes(st, -1, 2);
     assert(!bad.ok && bad.rc == 1);
     assert(etl_cdc::cdc_diagnostic(bad.rc) == "invalid CDC cursor or fetch limit");
+    // edge coverage
+    var bad_op_st = etl_cdc::CdcStream { count: 1, .. };
+    bad_op_st.lsn[0] = 10; bad_op_st.op[0] = 99;
+    let inv = etl_cdc::read_changes(bad_op_st, 0, 2);
+    assert(!inv.ok && inv.rc == 1);
     print("E2E OK");
 }
