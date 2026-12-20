@@ -1,0 +1,8 @@
+{
+  "scope": "CDC 变更捕获增量读取器，从游标 LSN 之后按上限拉取 Insert/Update/Delete 变更并推进最新确认 LSN。",
+  "domain": "起始游标 0..4、拉取上限 0..3 与 3 条变更日志共 24 组 CDC 消费。",
+  "mutant": [
+    "        if log.lsn[i] > cursor && emitted < limit {",
+    "        if log.lsn[i] >= cursor && emitted < limit {"
+  ]
+}
