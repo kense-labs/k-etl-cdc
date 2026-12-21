@@ -30,13 +30,13 @@ fn read_changes(log: CdcStream&, cursor: i64, limit: i64) -> CdcBatch {
     var dels:    i64 = 0;
     var next_c = cursor;
     for i in 0..log.count {
-        if !etl_cdc_core::valid_cdc_op(log.op[i]) {
+        if !etl_cdc_core::valid_cdc_op(log.op[(i) & 15]) {
             return CdcBatch { ok: false, rc: 1, emitted: 0, deletes: 0, next_cursor: cursor };
         }
         if log.lsn[i] > cursor && emitted < limit {
             emitted += 1;
-            if log.op[i] == 3 { dels += 1; }
-            next_c = log.lsn[i];
+            if log.op[(i) & 15] == 3 { dels += 1; }
+            next_c = log.lsn[(i) & 15];
         }
     }
     return CdcBatch { ok: true, rc: 0, emitted: emitted, deletes: dels, next_cursor: next_c };
