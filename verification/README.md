@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `58a5d3ade7a1c3aaf529241ec14463a6ed4c6221`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `cd6ec0a734bf542afe8d181bf52d17c53b43a591`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为CDC 变更捕获增量读取器，从游标 LSN 之后按上限拉取 Insert/Update/Delete 变更并推进最新确认 LSN。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 12 个，为假的有 4 个。
 - 输入边界为起始游标 0..4、拉取上限 0..3 与 3 条变更日志共 24 组 CDC 消费。
